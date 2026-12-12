@@ -46,7 +46,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # No signingConfig → Gradle writes app-release-unsigned.apk
           APK=$(find "$BUILD_DIR/app/build/outputs/apk/release" -name "*.apk" | head -n 1)
           if [ -z "$APK" ]; then
             echo "No APK found under $BUILD_DIR/app/build/outputs/apk/release"
